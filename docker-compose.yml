@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  backend:
+    build:
+      context: .
+      target: backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./docs:/app/docs
+    environment:
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # Streamlit Frontend
+  frontend:
+    build:
+      context: .
+      target: frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models
+      - ./docs:/app/docs
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Alternative: Combined service (uncomment to use)
+  # app:
+  #   build:
+  #     context: .
+  #     target: production
+  #   ports:
+  #     - "8000:8000"
+  #     - "8501:8501"
+  #   volumes:
+  #     - ./models:/app/models
+  #     - ./docs:/app/docs
+  #   environment:
+  #     - PYTHONPATH=/app
+  #   restart: unless-stopped
+
+networks:
+  default:
+    name: perf-bucket-network

@@ -1,0 +1,27 @@
+# Core ML libraries
+pandas>=1.5.0,<2.0.0
+numpy>=1.21.0,<2.0.0
+scikit-learn>=1.1.0,<1.4.0
+
+# FastAPI and web framework
+fastapi>=0.95.0,<1.0.0
+uvicorn[standard]>=0.20.0,<1.0.0
+pydantic>=1.10.0,<2.0.0
+
+# Streamlit frontend
+streamlit>=1.25.0,<2.0.0
+plotly>=5.15.0,<6.0.0
+
+# HTTP requests
+requests>=2.28.0,<3.0.0
+
+# Data processing
+python-multipart>=0.0.6,<1.0.0
+
+# Production dependencies
+gunicorn>=20.1.0,<21.0.0
+python-dotenv>=1.0.0,<2.0.0
+
+# Optional: Explainability libraries (uncomment if needed)
+# shap>=0.41.0,<1.0.0
+# lime>=0.2.0.1,<1.0.0
