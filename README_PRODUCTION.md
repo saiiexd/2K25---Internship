@@ -26,6 +26,16 @@ This is a production-ready machine learning system that predicts MBA student per
 └── start.py            # Production startup script
 ```
 
+## Prerequisites
+
+Before deployment, ensure you have:
+
+- **Python 3.9+** installed
+- **Docker and Docker Compose** (for containerized deployment)
+- **Required packages** installed: `pip install -r requirements.txt`
+- **Model files** present in the `models/` directory
+- **Ports 8000 and 8501** available
+
 ## Quick Start
 
 ### Option 1: One-Command Startup (Recommended)

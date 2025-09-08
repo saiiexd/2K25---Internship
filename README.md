@@ -28,6 +28,9 @@ This system analyzes MBA test data and predicts whether a student will perform a
 │   └── processed/
 │       └── MBA_Tests_step2_ready.csv # Model-ready dataset
 ├── models/                     # Trained ML model
+│   └── final_perf_bucket_model.pkl # Main prediction model
+├── performance_marketing/      # Secondary ML model
+│   └── performance_marketing_roi_classifier_balanced.joblib
 ├── app/                        # FastAPI backend
 │   ├── main.py                # Main API application
 │   └── startup.py             # Legacy startup script
@@ -39,6 +42,15 @@ This system analyzes MBA test data and predicts whether a student will perform a
 ├── docker-compose.yml          # Multi-service deployment
 └── start.py                    # Production startup script
 ```
+
+## Prerequisites
+
+Before running the system, ensure you have:
+
+- **Python 3.9+** installed
+- **Required packages** installed: `pip install -r requirements.txt`
+- **Model files** present in the `models/` directory
+- **Ports 8000 and 8501** available on your system
 
 ## Quick Start
 
@@ -69,9 +81,11 @@ docker-compose up --build
 docker-compose up backend frontend
 ```
 
-### 3. Access the System
+### Access the System
 - **Dashboard**: http://localhost:8501 (Login: `admin` / `admin123`)
+- **API**: http://localhost:8000
 - **API Docs**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/health
 
 ## How to Use
 
@@ -131,12 +145,25 @@ docker-compose up backend frontend
 - **Backend**: FastAPI (Python)
 - **Frontend**: Streamlit
 - **Data**: MBA test results from IIT Jodhpur
+- **Data Analysis**: Complete EDA with 15+ visualizations in MBA_tests folder
+- **Model Performance**: 93.5% accuracy, 99.7% ROC-AUC, 93.4% F1-Score
 
 ## Testing
 
-Test the system with different inputs:
+Test the system with different inputs by using the dashboard or API directly:
+
+### Using the Dashboard:
+1. Go to http://localhost:8501
+2. Login with `admin` / `admin123`
+3. Use the Individual Prediction page to test different score combinations
+
+### Using the API:
 ```bash
-python test_varied_inputs.py
+# Test API health
+curl http://localhost:8000/health
+
+# Test prediction endpoint
+curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d "{\"math_foundation_score\": 85.0, \"data_interpretation_score\": 78.0, \"tech_computing_score\": 82.0, \"verbal_reasoning_score\": 88.0, \"logical_reasoning_score\": 80.0, \"general_reasoning_score\": 83.0, \"test_duration_minutes\": 60.0, \"tab_switch_count\": 2, \"proctoring_risk_score\": 0.1}"
 ```
 
 This will show you how predictions change based on different score combinations.
@@ -162,6 +189,10 @@ curl http://localhost:8000/health
 curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d "{\"math_foundation_score\": 85.0, \"data_interpretation_score\": 78.0, \"tech_computing_score\": 82.0, \"verbal_reasoning_score\": 88.0, \"logical_reasoning_score\": 80.0, \"general_reasoning_score\": 83.0, \"test_duration_minutes\": 60.0, \"tab_switch_count\": 2, \"proctoring_risk_score\": 0.1}"
 ```
 
+### Alternative Testing Methods:
+- Use the web dashboard at http://localhost:8501 for interactive testing
+- Use the API documentation at http://localhost:8000/docs for testing endpoints
+
 ### If API fails:
 - Check if backend is running on port 8000
 - Verify model file exists
@@ -173,6 +204,16 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -
 - **API**: Working with varied predictions based on input
 - **Core Model**: 93.5% accuracy on test data
 - **Predictions**: Vary correctly based on input scores  
+
+## Data Analysis
+
+The project includes comprehensive data analysis work in the `MBA_tests/` folder:
+
+- **EDA Notebook**: `MBA_tests_EDA.ipynb` - Complete exploratory data analysis
+- **Visualizations**: 15+ graphs analyzing score distributions, correlations, and patterns
+- **Data Cleaning**: Outlier removal, missing value handling, standardization
+- **EDA Report**: `MBA_Tests_EDA_Report_Detailed.pdf` - Detailed analysis report
+- **Datasets**: Cleaned and processed datasets for model training
 
 ## Use Cases
 
