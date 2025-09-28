@@ -4,17 +4,17 @@
 ---
 
 **Student Information:**
-- **Name:** [Your Name]
-- **University:** [Your University Name]
-- **Course:** [Your Course Name]
-- **Student ID:** [Your Student ID]
-- **Semester:** [Current Semester]
+- **Name:** Sai Venkat
+- **University:** LPU
+- **Course:** Btech CSE (AI and Data Engineering)
+- **Student ID:** 12304621
+- **Semester:** 5th semester
 
 **Internship Details:**
 - **Company:** Futurense Technologies
 - **Department:** Data Science & Machine Learning
-- **Duration:** [Start Date] - [End Date]
-- **Mentor:** [Mentor Name]
+- **Duration:** 01/05/25 - 30/07/25
+- **Mentor:** Gurpreet Kaur
 - **Project Type:** Machine Learning Application Development
 
 ---
